@@ -1,5 +1,9 @@
 # Change Log
 
+### Unreleased
+
+* Custom timestamp formats can now be configured for duration calculations and progress indicators, including day/month/year dates and centiseconds. Based on mrkriv's contribution, with strict parsing, configuration validation and support for time-only formats. Related to #748.
+
 ### 3.8.0 - 24 October 2026
 
 * Escaped `<` characters in the regular expressions in `log.tmLanguage` so the grammar file is well-formed XML. Fixes #432.

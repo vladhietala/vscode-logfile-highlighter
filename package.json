@@ -186,6 +186,36 @@
 					"type": "boolean",
 					"default": true,
 					"description": "Enable or disable the tail mode in log files. Scroll to the end of a file to activate it. The status bar will show 'Log File Tail Mode' when it is active."
+				},
+				"logFileHighlighter.customTimestampFormats": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"pattern": {
+								"type": "string",
+								"title": "Timestamp pattern",
+								"description": "Regular expression matching the timestamp itself. Named capture groups are optional.",
+								"minLength": 1
+							},
+							"format": {
+								"type": "string",
+								"title": "Timestamp format",
+								"description": "Moment format for the complete regex match. Parsing is strict. Use SS for centiseconds and SSS for milliseconds.",
+								"minLength": 1
+							},
+							"containsDate": {
+								"type": "boolean",
+								"description": "Optional override. By default, calendar tokens in the Moment format determine whether the timestamp contains a date."
+							}
+						},
+						"required": [
+							"pattern",
+							"format"
+						]
+					},
+					"default": [],
+					"description": "Custom timestamp formats to parse in log files"
 				}
 			}
 		}
@@ -202,13 +232,16 @@
 		"watch-tests": "tsc -p . -w --outDir out",
 		"preinstall": "npx npm-force-resolutions",
 		"tslint": "tslint --project ./",
-		"unittest": "npm run compile-tests && node out/test/testRunner.js -c jasmine.unittest.json"
+		"unittest": "npm run compile-tests && node scripts/test-timezones.cjs",
+		"vsix": "npm run unittest && npm run package && node scripts/package-local.cjs",
+		"test:local": "npm run compile-tests && node scripts/test-local.cjs"
 	},
 	"devDependencies": {
 		"@types/jasmine": "^7.0.0",
 		"@types/node": "^26.6.5",
 		"@types/vscode": "^1.140.0",
 		"@vscode/test-electron": "^3.1.0",
+		"@vscode/vsce": "4.1.0",
 		"jasmine": "^7.0.0",
 		"jasmine-console-reporter": "^3.1.0",
 		"jasmine-core": "^7.0.2",

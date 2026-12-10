@@ -86,6 +86,10 @@ The following settings control this feature:
 
 `logFileHighlighter.ansiEscapeCodeDisplay` can be `hide`, `dim` or `show`.
 
+## Custom Timestamp Formats
+
+See [custom timestamp configuration and the local fork build](LOCAL-FORK.md). Formats use a regular expression plus a Moment format, and are checked before the built-in parsers. They affect duration calculations and progress indicators; syntax highlighting remains controlled by the grammar and customPatterns.
+
 ## Customization
 
 ### Customizing the colors

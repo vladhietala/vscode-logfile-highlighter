@@ -11,12 +11,14 @@ import { USDateTimeFormatParser } from "./USDateTimeFormatParser";
 import { LittleEndianDateFormatParser } from "./LittleEndianDateFormatParser";
 import { LittleEndianDateTimeFormatParser } from "./LittleEndianDateTimeFormatParser";
 import { IsoSlimDateTimeFormatParser } from "./IsoSlimDateTimeFormatParser";
+import { CustomTimestampFormatParser } from "./CustomTimestampFormatParser";
 
 export class TimestampParser {
     private parsers: TimestampFormatParser[];
 
-    constructor() {
+    constructor(customFormatParser: CustomTimestampFormatParser = new CustomTimestampFormatParser()) {
         this.parsers = [
+            customFormatParser,
             new IsoDateTimeFormatParser(),
             new IsoSlimDateTimeFormatParser(),
             new USDateTimeFormatParser(),
