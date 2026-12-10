@@ -16,7 +16,7 @@ Abra o arquivo como **Log File**, selecione várias linhas e confira a duração
 Para instalar, use **Extensions: Install from VSIX...** no VS Code ou execute, na raiz do repositório:
 
 ```powershell
-code --install-extension .\artifacts\logfilehighlighter-custom-timestamps-3.8.0.vsix --force
+code --install-extension .\artifacts\logfilehighlighter-custom-timestamps-4.1.0.vsix --force
 ```
 
 Desabilite a extensão original `emilast.logfilehighlighter` no ambiente em que usar o fork, para que as duas versões não registrem os mesmos comandos nem desenhem indicadores simultaneamente. A identificação própria permite que o original continue recebendo atualizações sem substituir o pacote local. Após instalar ou atualizar, execute **Developer: Reload Window**.
@@ -55,7 +55,7 @@ npm ci --ignore-scripts
 npm run vsix
 ```
 
-O primeiro comando instala as versões registradas no `package-lock.json`. `--ignore-scripts` evita o hook legado `preinstall`, que executa `npx npm-force-resolutions` sem uma ferramenta fixada. O build roda explicitamente os testes e o webpack e usa `@vscode/vsce` fixado no lockfile para gerar o pacote. O empacotamento local segue o [fluxo oficial do VS Code](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#packaging-extensions).
+O primeiro comando instala as versões registradas no `package-lock.json`. `--ignore-scripts` evita o hook legado `preinstall`, que executa `npx npm-force-resolutions` sem uma ferramenta fixada. O build roda os testes, compila com TypeScript, gera o bundle com esbuild e usa `@vscode/vsce` fixado no lockfile para gerar o pacote. O empacotamento local segue o [fluxo oficial do VS Code](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#packaging-extensions).
 
 Os resultados ficam em `artifacts/`, com um arquivo `.sha256` para conferência. A versão acompanha `package.json`. A pasta `.local-build/` guarda as cópias temporárias usadas no empacotamento; ambas as pastas são ignoradas pelo Git. O script altera a identidade e os padrões apenas nessa cópia, preservando o manifesto do repositório.
 

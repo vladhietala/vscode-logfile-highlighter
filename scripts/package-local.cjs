@@ -26,7 +26,7 @@ delete manifest.scripts;
 delete manifest.devDependencies;
 delete manifest.dependencies;
 manifest.files = ['dist/**', 'content/appicon.png', 'syntaxes/**', 'config/custom-timestamps.json',
-    'LICENSE', 'README.md', 'CHANGELOG.md', 'LOCAL-FORK.md'];
+    'LICENSE', 'LICENSE-moment.txt', 'README.md', 'CHANGELOG.md', 'LOCAL-FORK.md'];
 fs.writeFileSync(path.join(stage, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
 for (const entry of ['LICENSE', 'CHANGELOG.md', 'LOCAL-FORK.md', 'syntaxes', 'config']) {
     fs.cpSync(path.join(root, entry), path.join(stage, entry), { recursive: true });
@@ -36,7 +36,7 @@ fs.mkdirSync(path.join(stage, 'content'));
 fs.copyFileSync(path.join(root, 'content', 'appicon.png'), path.join(stage, 'content', 'appicon.png'));
 fs.mkdirSync(path.join(stage, 'dist'));
 fs.copyFileSync(path.join(root, 'dist', 'extension.js'), path.join(stage, 'dist', 'extension.js'));
-fs.copyFileSync(path.join(root, 'dist', 'extension.js.LICENSE.txt'), path.join(stage, 'dist', 'extension.js.LICENSE.txt'));
+fs.copyFileSync(require.resolve('moment/LICENSE'), path.join(stage, 'LICENSE-moment.txt'));
 
 const output = path.join(artifacts, `${manifest.name}-${manifest.version}.vsix`);
 const result = spawnSync(process.execPath, [require.resolve('@vscode/vsce/vsce'),

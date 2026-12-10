@@ -11,3 +11,9 @@ dist/
 
 .local-build/
 artifacts/
+
+# Settings written by the integration tests
+test/integrationtest/testLogs/.vscode/
+
+# Screenshots of failed integration tests
+test-results/
